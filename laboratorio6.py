@@ -1,14 +1,18 @@
-# Sistema de Monitoreo V1
-
-# Variable global
 LIMITE_TEMPERATURA = 50
+
+def validar_temperatura(temp):
+    if temp < 0:
+        print("Error: temperatura inválida")
+        return False
+    return True
 
 def mostrar_estado(temp):
     if temp > LIMITE_TEMPERATURA:
-        print("ALERTA: Temperatura alta")
+        print("ALERTA")
     else:
-        print("Estado normal")
+        print("NORMAL")
 
-# Programa principal
 temperatura = float(input("Ingrese temperatura: "))
-mostrar_estado(temperatura)
+
+if validar_temperatura(temperatura):
+    mostrar_estado(temperatura)
