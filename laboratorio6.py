@@ -1,18 +1,25 @@
 LIMITE_TEMPERATURA = 50
 
+def ingresar_temperatura():
+    return float(input("Ingrese temperatura: "))
+
 def validar_temperatura(temp):
     if temp < 0:
-        print("Error: temperatura inválida")
+        print("Error")
         return False
     return True
 
-def mostrar_estado(temp):
+def evaluar_temperatura(temp):
     if temp > LIMITE_TEMPERATURA:
-        print("ALERTA")
-    else:
-        print("NORMAL")
+        return "ALERTA"
+    return "NORMAL"
 
-temperatura = float(input("Ingrese temperatura: "))
+def mostrar_resultado(estado):
+    print("Estado:", estado)
 
-if validar_temperatura(temperatura):
-    mostrar_estado(temperatura)
+# Flujo principal
+temp = ingresar_temperatura()
+
+if validar_temperatura(temp):
+    estado = evaluar_temperatura(temp)
+    mostrar_resultado(estado)
